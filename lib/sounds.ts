@@ -207,6 +207,43 @@ class SoundManager {
       osc.stop(startTime + config.duration + 0.05);
     });
   }
+
+  /**
+   * Som suave e grave de madeira (duas batidinhas descendentes abafadas) para indicar
+   * encaixe incorreto sem bipes agudos ou sobrecarga sensorial (Manifesto Zen).
+   */
+  public playGentleMismatch() {
+    this.init();
+    const ctx = this.getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const notes = [215, 162]; // Descida suave em frequência baixa/média
+
+    notes.forEach((freq, idx) => {
+      const startTime = now + idx * 0.11;
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(460, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.15, startTime + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.24);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + 0.26);
+    });
+  }
 }
 
 export const soundManager = new SoundManager();
