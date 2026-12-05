@@ -14,15 +14,7 @@ const categories = [
     eyebrow: "Causa e efeito",
     description:
       "Atividades simples para a criança tocar, observar uma resposta suave e explorar no próprio ritmo.",
-    gameSlugs: ["tocar-nas-bolhas", "o-jardim-que-acorda"],
-  },
-  {
-    slug: "arrastar-e-soltar",
-    title: "Jogos de arrastar e soltar",
-    eyebrow: "Coordenação motora",
-    description:
-      "Jogos calmos para praticar movimentos de arrastar, encaixar e reconhecer relações visuais sem pressa.",
-    gameSlugs: ["arrastar-formas"],
+    gameSlugs: ["tocar-nas-bolhas", "o-jardim-que-acorda", "toque-nas-estrelas", "sol"],
   },
   {
     slug: "cores",
@@ -47,6 +39,21 @@ const categories = [
     description:
       "Jogos de observação e pares, sem cronômetro, pontuação competitiva ou pressão para acertar rápido.",
     gameSlugs: ["memoria-dos-bichinhos"],
+  },
+  {
+    slug: "numeros",
+    title: "Jogos de números",
+    eyebrow: "Quantidade e contagem",
+    description:
+      "Atividades de contagem e quantidades em tons pastéis, sem pressa e sem estímulo competitivo.",
+    gameSlugs: ["numeros"],
+  },
+  {
+    slug: "letras",
+    title: "Jogos de vogais",
+    eyebrow: "Alfabetização",
+    description: "Atividades para descobrir as vogais e palavras que começam com cada uma, sem pressa e sem estímulo competitivo.",
+    gameSlugs: ["letrinha"],
   },
 ] as const;
 

@@ -3,10 +3,11 @@
 import { motion, Variants } from "framer-motion";
 import { 
   Pointer, 
-  Move, 
   Palette, 
   Shapes, 
   Brain, 
+  Calculator,
+  BookOpen,
   ArrowRight, 
   Gamepad2, 
 } from "lucide-react";
@@ -42,10 +43,11 @@ const tapEffect: Variants = {
 
 const categories = [
   { name: "Tocar na Tela", slug: "tocar-na-tela", icon: Pointer, color: "bg-zen-blue" },
-  { name: "Arrastar e Soltar", slug: "arrastar-e-soltar", icon: Move, color: "bg-zen-green" },
   { name: "Cores", slug: "cores", icon: Palette, color: "bg-zen-yellow" },
   { name: "Formas", slug: "formas", icon: Shapes, color: "bg-zen-pink" },
   { name: "Memória", slug: "memoria", icon: Brain, color: "bg-zen-cream" },
+  { name: "Números", slug: "numeros", icon: Calculator, color: "bg-zen-pink" },
+  { name: "Vogais", slug: "letras", icon: BookOpen, color: "bg-zen-green" },
 ];
 
 const featuredGames = games.slice(0, 3);
@@ -93,6 +95,10 @@ export default function Home() {
               Ambiente seguro, sem anúncios agitados e focado no aprendizado suave. 
               Feito com carinho para bebês e crianças de 1 a 5 anos.
             </p>
+            <p className="text-sm font-medium opacity-70 max-w-xl mx-auto leading-relaxed">
+              Para quem cuida de uma criança de 1 a 5 anos: basta deixar o dedo. Não há pressa, 
+              nenhum som agudo, nenhum anúncio — só descobertas seguras e calmas, no ritmo da criança.
+            </p>
           </motion.div>
 
           <motion.div
@@ -116,7 +122,7 @@ export default function Home() {
             <h3 className="text-2xl font-bold uppercase tracking-widest text-zen-gray/60">Categorias</h3>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {categories.map((cat, idx) => (
               <motion.div
                 key={cat.slug}

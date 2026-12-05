@@ -88,7 +88,6 @@ export default function CoresDosBichinhos() {
   const [page, setPage] = useState(0);
   const [animals, setAnimals] = useState(PAGES[0]);
   const [activeColor, setActiveColor] = useState<{ animal: string; label: string } | null>(null);
-  const lastTouchAt = useRef(0);
   const activeColorTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
@@ -108,12 +107,19 @@ export default function CoresDosBichinhos() {
 
   const handleTouch = (event: React.TouchEvent, action: () => void) => {
     event.preventDefault();
-    lastTouchAt.current = event.timeStamp;
+    // Always fire the action on touch. Many browsers (e.g. iOS Safari) report
+    // PointerEvent in the window but never fire pointer events for touch input,
+    // so the pointer handler above would never run and the button would be
+    // unresponsive on those devices.
     action();
   };
 
   const handlePointer = (event: React.PointerEvent, action: () => void) => {
-    if (event.timeStamp - lastTouchAt.current >= 450) action();
+    event.preventDefault();
+    // On dual-input devices, touch already fired the action. Skip the pointer
+    // handler for touch pointers to avoid calling action twice.
+    if (event.pointerType === "touch") return;
+    action();
   };
 
   const changePage = (nextPage: number) => {

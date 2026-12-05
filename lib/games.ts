@@ -1,10 +1,12 @@
+import { sunGame } from "@/lib/sun-game";
+
 export interface Game {
   id: string;
   slug: string;
   title: string;
   shortDescription: string;
   fullDescription: string;
-  category: 'tocar' | 'arrastar' | 'cores' | 'formas' | 'memoria';
+  category: 'tocar' | 'arrastar' | 'cores' | 'formas' | 'memoria' | 'numeros' | 'letras';
   ageRange: '1-3 anos' | '3-5 anos';
   icon: string; // Nome do ícone do Lucide
   color: string; // Nome da cor zen (ex: zen-green)
@@ -121,5 +123,69 @@ export const games: Game[] = [
     faq: [
       { question: 'Quantas cartas tem o jogo?', answer: 'Começa com 4 cartas e aumenta gradualmente até 12, mantendo o ritmo calmo.' }
     ]
-  }
+  },
+  {
+    id: '6',
+    slug: 'toque-nas-estrelas',
+    title: 'Toque nas Estrelas',
+    shortDescription: 'Toque nas estrelas do céu sereno e veja elas brilharem com notas suaves.',
+    fullDescription: 'Um jogo de causa e efeito para as crianças mais novas. Estrelinhas acolhedoras aparecem num céu azul sereno com lua crescente. Ao tocá-las, elas sorriem, espalham mini-estrelas brilhantes e tocam notas suaves de xilofone de madeira.\n\nIdeal para explorar a causa e o efeito, desenvolvendo a coordenação motora fina e a atenção visual, sem pressa e sem sobrecarga sensorial. As cores foram cuidadosamente selecionadas para manter a criança calma e focada.',
+    category: 'tocar',
+    ageRange: '1-3 anos',
+    icon: 'Star',
+    color: 'zen-blue',
+    image: '/images/toque-nas-estrelas.png?v=2',
+    seo: {
+      title: 'Jogo de Toque nas Estrelas Grátis para Crianças | PlayZulo',
+      description: 'Jogo educativo de causa e efeito para bebês. Toque nas estrelas e veja elas brilharem com notas suaves de madeira, sem anúncios e sem pressa.',
+      keywords: ['jogo de estrelas', 'jogo de tocar', 'jogo para bebês', 'low-stim', 'educativo grátis']
+    },
+    faq: [
+      { question: 'Como esse jogo ajuda meu filho?', answer: 'Desenvolve a coordenação motora fina e a atenção visual, em um ritmo sem pressa.' },
+      { question: 'Tem pontuação ou vidas?', answer: 'Não. As estrelas ficam para exploração, sem contagem de acertos, temporizador e sem pressa.' }
+    ]
+  },
+  {
+    id: '7',
+    slug: 'numeros',
+    title: 'Números',
+    shortDescription: 'Explore os números de 1 a 10 com animações e sons exclusivos para cada quantidade.',
+    fullDescription: 'Um jogo de contagem calmo e seguro para crianças de 3 a 5 anos. Escolha qualquer número de 1 a 10 para descobrir sua quantidade com elementos da natureza — sóis, nuvens, flores, folhas, estrelas e mais — cada um com sua própria animação suave e melodia de madeira.\n\nSem pressa, sem pontuação e sem tempo. A criança também pode tocar em cada objeto individualmente para contar no próprio ritmo.',
+    category: 'numeros',
+    ageRange: '3-5 anos',
+    icon: '123',
+    color: 'zen-yellow',
+    image: '/images/numeros.png?v=2',
+    seo: {
+      title: 'Jogo de Números Grátis para Crianças | PlayZulo',
+      description: 'Jogo educativo de contagem de 1 a 10 para crianças de 3 a 5 anos. Toque em um número e veja sua animação e som suaves de madeira, sem anúncios.',
+      keywords: ['jogo de números', 'contagem para crianças', 'números 1 a 10', 'jogo educativo', 'low-stim']
+    },
+    faq: [
+      { question: 'Como esse jogo ajuda meu filho?', answer: 'Ajuda a reconhecer os números de 1 a 10 e a associar cada número à sua quantidade de objetos com estímulos visuais e sonoros calmos.' },
+      { question: 'É seguro para crianças de 3 anos?', answer: 'Sim, o design é simples e sem pressão, ideal para aprender brincando.' }
+    ]
+  },
+  {
+    id: '8',
+    slug: 'letrinha',
+    title: 'As Vogais',
+    shortDescription: 'Toque nas vogais e descubra palavras que começam com cada uma.',
+    fullDescription: 'Um jogo calmo para crianças de 3 a 5 anos. Toque em cada uma das vogais maiúsculas para explorar o som, ver uma palavra que começa com ela e brincar no próprio ritmo.\n\nSem pressa, sem pontuação e sem tempo. A ideia é que a criança explore as vogais e as palavras no ritmo da própria curiosidade, sem estímulos agressivos e sem foco em acertos ou velocidade.',
+    category: 'letras',
+    ageRange: '3-5 anos',
+    icon: 'BookOpen',
+    color: 'zen-green',
+    image: '/images/letrinha.png',
+    seo: {
+      title: 'Jogo de Vogais Grátis para Crianças | PlayZulo',
+      description: 'Jogo educativo de vogais maiúsculas para crianças de 3 a 5 anos. Toque em cada vogal e descubra uma palavra, sem anúncios e sem pressa.',
+      keywords: ['letra para crianças', 'jogo de letras', 'alfabetização', 'educativo grátis', 'low-stim', 'jogo de letras maiúsculas']
+    },
+    faq: [
+      { question: 'Como esse jogo ajuda meu filho?', answer: 'Explora o reconhecimento das vogais maiúsculas e a associação de cada uma a uma palavra familiar, em um ritmo sem pressa.' },
+      { question: 'É seguro para crianças de 3 anos?', answer: 'Sim, o design é simples e sem pressão, ideal para aprender brincando.' }
+    ]
+  },
+  sunGame,
 ];
