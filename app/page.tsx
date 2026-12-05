@@ -87,14 +87,14 @@ export default function Home() {
 
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-6 pb-20">
         {/* Hero editorial acolhedor com prévia visual real dos jogos */}
-        <section className="grid items-center gap-10 pb-16 pt-6 sm:pt-10 lg:grid-cols-12 lg:gap-12 lg:py-16">
+        <section className="grid items-center gap-10 pb-16 pt-6 sm:pt-10 md:grid-cols-12 md:gap-8 lg:gap-12 lg:py-16">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="flex flex-col items-center space-y-6 text-center lg:col-span-7 lg:items-start lg:text-left"
+            className="flex flex-col items-center space-y-6 text-center md:col-span-7 md:items-start md:text-left"
           >
-            <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-zen-gray sm:text-5xl md:text-6xl">
+            <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-zen-gray sm:text-5xl lg:text-6xl">
               Jogos calmos e gratuitos para crianças pequenas
             </h1>
 
@@ -102,7 +102,7 @@ export default function Home() {
               Um ambiente seguro e de baixa estimulação, feito com carinho para descobertas tranquilas de 1 a 5 anos, sempre no ritmo da criança.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 md:justify-start">
               <Link
                 href="/jogos"
                 className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#ABBB6C] bg-[#d4e6a5] px-8 py-4 font-display text-lg font-bold text-[#4b6470] shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-zen-green/60 sm:text-xl"
@@ -118,7 +118,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-bold text-zen-gray/70 sm:gap-6 sm:text-sm lg:justify-start">
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-2 text-xs font-bold text-zen-gray/70 sm:gap-6 sm:text-sm md:justify-start">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck size={16} className="text-[#7d9748]" aria-hidden="true" />
                 Sem interrupções
@@ -139,22 +139,23 @@ export default function Home() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            className="mx-auto grid w-full max-w-md grid-cols-2 gap-3.5 sm:gap-4 lg:col-span-5 lg:max-w-none"
+            className="mx-auto grid w-full max-w-md grid-cols-2 gap-3.5 sm:gap-4 md:col-span-5 md:max-w-none"
           >
             {heroPreviewGames.map((game, idx) => (
               <Link
                 key={game.slug}
                 href={`/jogos/${game.slug}`}
-                className={`group relative aspect-square overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-zen-green/60 ${
+                className={`group relative block aspect-square w-full overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-zen-green/60 ${
                   idx % 2 === 1 ? "sm:translate-y-4" : ""
                 }`}
+                style={{ aspectRatio: "1 / 1" }}
               >
                 <Image
                   src={game.image}
                   alt={game.title}
                   fill
                   priority={idx < 2}
-                  sizes="(max-width: 1024px) 45vw, 22vw"
+                  sizes="(max-width: 768px) 45vw, 22vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <span className="absolute inset-x-2.5 bottom-2.5 truncate rounded-full bg-white/90 px-3 py-1 text-center font-display text-xs font-bold text-zen-gray shadow-xs backdrop-blur-xs">
