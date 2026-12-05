@@ -33,16 +33,19 @@ O PlayZulo é um site gratuito de jogos educativos de baixa estimulação (low-s
 - Sempre usar `touch-action: none` no elemento do canvas/área do jogo para evitar scroll acidental da página.
 - Nunca depender apenas de `onClick` — sempre parear com `onPointerDown` para resposta imediata em touch.
 
-## 📈 Diretrizes de SEO
-Sempre que criar uma página de jogo (`/jogos/[slug]`):
+## 📈 Diretrizes de SEO e Redação
+Sempre que criar uma página de jogo (`/jogos/[slug]`) ou escrever textos para o site:
 - Incluir `title` e `description` ricos em palavras-chave (ex: "jogo educativo", "grátis", "2 anos").
 - Estruturar o conteúdo com H1, H2 (Como Brincar) e FAQ em JSON-LD para Google Rich Results.
+- **Tom natural e humano:** não usar travessões (`—` ou `–`) nem dois pontos (`:`) no meio de parágrafos (dois pontos imediatamente antes de uma lista são permitidos).
+- **Anúncios e monetização:** atualmente o site não exibe anúncios, mas futuramente pode exibir **anúncios não intrusivos** para sustentar o projeto caso ganhe volume de visitas. Por isso, **não** prometer "sem anúncios" de forma definitiva nos textos do site. Destaque "sem interrupções", "sem pop-ups", "baixa estimulação" e "gratuito".
 
 ## 🚫 O que NÃO fazer (Proibido)
 - **NÃO** sugerir bancos de dados ou Firebase agora.
 - **NÃO** usar bibliotecas de jogos pesadas (como Phaser) a menos que seja estritamente necessário.
 - **NÃO** criar sistemas de login ou áreas logadas.
 - **NÃO** usar cores neon ou animações frenéticas.
+- **NÃO** prometer nos textos públicos que o site nunca terá anúncios (caso existam no futuro, serão apenas anúncios não intrusivos).
 
 
 # PlayZulo - Guia de Cores, Sons e Animações (Regras de Design Low-Stim)

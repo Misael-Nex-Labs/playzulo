@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "PlayZulo — Jogos educativos e calmos para crianças",
+    name: "PlayZulo | Jogos educativos e calmos para crianças",
     short_name: "PlayZulo",
     description:
       "Jogos educativos gratuitos, seguros e de baixa estimulação para crianças de 1 a 5 anos.",
