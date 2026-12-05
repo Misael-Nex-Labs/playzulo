@@ -277,6 +277,28 @@ function MiniStarSvg({ color }: { color: string }) {
   );
 }
 
+// Estrelinhas distantes de fundo para criar atmosfera noturna acolhedora (determinístico para SSR)
+const DISTANT_STARS = [
+  { x: 8, y: 12, size: 3, delay: 0, duration: 5.2, color: "#fff9c4" },
+  { x: 15, y: 34, size: 2.5, delay: 1.1, duration: 6.1, color: "#e0f7ff" },
+  { x: 22, y: 10, size: 3.5, delay: 0.6, duration: 5.6, color: "#fff9c4" },
+  { x: 31, y: 26, size: 2, delay: 1.8, duration: 4.9, color: "#e0f7ff" },
+  { x: 39, y: 12, size: 3, delay: 0.3, duration: 6.4, color: "#ffe0b2" },
+  { x: 46, y: 36, size: 2.5, delay: 2.1, duration: 5.5, color: "#fff9c4" },
+  { x: 54, y: 14, size: 2, delay: 0.9, duration: 5.8, color: "#e0f7ff" },
+  { x: 63, y: 10, size: 3.5, delay: 1.5, duration: 6.2, color: "#fff9c4" },
+  { x: 71, y: 22, size: 2.5, delay: 0.4, duration: 5.1, color: "#ffe0b2" },
+  { x: 85, y: 34, size: 3, delay: 1.9, duration: 5.7, color: "#fff9c4" },
+  { x: 92, y: 18, size: 2.5, delay: 0.7, duration: 6.0, color: "#e0f7ff" },
+  { x: 11, y: 56, size: 2.5, delay: 1.3, duration: 5.4, color: "#fff9c4" },
+  { x: 27, y: 60, size: 2, delay: 2.4, duration: 6.3, color: "#e0f7ff" },
+  { x: 43, y: 58, size: 3, delay: 0.5, duration: 5.0, color: "#ffe0b2" },
+  { x: 61, y: 54, size: 2.5, delay: 1.6, duration: 5.9, color: "#fff9c4" },
+  { x: 77, y: 56, size: 2, delay: 0.8, duration: 6.5, color: "#e0f7ff" },
+  { x: 90, y: 50, size: 3, delay: 2.0, duration: 5.3, color: "#fff9c4" },
+  { x: 52, y: 74, size: 2, delay: 1.2, duration: 6.1, color: "#e0f7ff" },
+];
+
 export default function ToqueNasEstrelas() {
   const [stars, setStars] = useState<StarItem[]>(() =>
     INITIAL_STARS.map((s) => ({
@@ -372,18 +394,58 @@ export default function ToqueNasEstrelas() {
 
   return (
     <div
-      className="relative h-full w-full overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#cbe5f6] via-[#e0f7ff] to-[#eef9ff] text-zen-gray select-none"
-      style={{ touchAction: "none" }}
-      aria-label="Céu de estrelas calmo. Toque nas estrelas para vê-las brilhar e ouvir notas suaves."
+      className="relative h-full w-full overflow-hidden rounded-[2rem] text-zen-cream select-none"
+      style={{
+        touchAction: "none",
+        background:
+          "linear-gradient(180deg, #1f2f47 0%, #2d4363 52%, #445e82 100%)",
+      }}
+      aria-label="Céu noturno sereno com lua e estrelas. Toque nas estrelas para vê-las brilhar e ouvir notas suaves."
     >
-      {/* Lua Crescente Suave no canto superior */}
+      {/* Estrelinhas distantes respirando suavemente no céu noturno */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {DISTANT_STARS.map((dot, idx) => (
+          <motion.span
+            key={idx}
+            className="absolute rounded-full"
+            style={{
+              left: `${dot.x}%`,
+              top: `${dot.y}%`,
+              width: dot.size,
+              height: dot.size,
+              backgroundColor: dot.color,
+              boxShadow: `0 0 6px ${dot.color}`,
+            }}
+            animate={{ opacity: [0.22, 0.78, 0.22] }}
+            transition={{
+              duration: dot.duration,
+              delay: dot.delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Lua Crescente Suave no canto superior com brilho centralizado */}
       <motion.div
         className="pointer-events-none absolute right-8 top-6 h-16 w-16 sm:h-20 sm:w-20"
         animate={{ y: [0, -4, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       >
-        <svg viewBox="0 0 80 80" className="h-full w-full drop-shadow-sm">
+        <div
+          className="absolute -inset-4 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255, 249, 196, 0.26) 0%, rgba(255, 224, 178, 0.1) 48%, rgba(255, 224, 178, 0) 74%)",
+          }}
+        />
+        <svg
+          viewBox="0 0 80 80"
+          className="relative h-full w-full"
+          style={{ filter: "drop-shadow(0 0 8px rgba(255, 249, 196, 0.4))" }}
+        >
           <path
             d="M 52 14 A 26 26 0 1 0 66 54 A 22 22 0 1 1 52 14 Z"
             fill="#fff9c4"
@@ -394,27 +456,37 @@ export default function ToqueNasEstrelas() {
         </svg>
       </motion.div>
 
-      {/* Nuvens suaves flutuando devagar */}
+      {/* Nuvens noturnas suaves flutuando devagar */}
       <motion.div
-        className="pointer-events-none absolute left-[6%] top-[14%] h-10 w-32 rounded-full bg-white/55 blur-[1px]"
+        className="pointer-events-none absolute left-[6%] top-[14%] h-10 w-32 rounded-full blur-[2px]"
+        style={{ backgroundColor: "rgba(185, 207, 232, 0.18)" }}
         animate={{ x: [0, 14, 0] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="pointer-events-none absolute right-[18%] top-[36%] h-8 w-24 rounded-full blur-[2px]"
+        style={{ backgroundColor: "rgba(185, 207, 232, 0.14)" }}
+        animate={{ x: [0, -12, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       />
-      <motion.div
-        className="pointer-events-none absolute right-[18%] top-[36%] h-8 w-24 rounded-full bg-white/45 blur-[1px]"
-        animate={{ x: [0, -12, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden="true"
-      />
 
-      {/* Colinas suaves na base para dar profundidade acolhedora ao céu */}
+      {/* Colinas noturnas suaves na base para dar profundidade acolhedora */}
       <div
-        className="pointer-events-none absolute inset-x-0 -bottom-6 h-[22%] rounded-t-[50%] bg-[#ABBB6C]/35 scale-x-125"
+        className="pointer-events-none absolute inset-x-0 -bottom-6 h-[22%] rounded-t-[50%] scale-x-125"
+        style={{
+          backgroundColor: "rgba(42, 60, 84, 0.9)",
+          borderTop: "1px solid rgba(157, 181, 209, 0.16)",
+        }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 -bottom-8 h-[15%] rounded-t-[45%] bg-[#ABBB6C]/50 scale-x-110"
+        className="pointer-events-none absolute inset-x-0 -bottom-8 h-[15%] rounded-t-[45%] scale-x-110"
+        style={{
+          backgroundColor: "rgba(31, 46, 68, 0.96)",
+          borderTop: "1px solid rgba(157, 181, 209, 0.12)",
+        }}
         aria-hidden="true"
       />
 
@@ -425,14 +497,14 @@ export default function ToqueNasEstrelas() {
             key={star.id}
             type="button"
             aria-label={star.name}
-            className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-zen-green/50"
+            className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-zen-cream/60"
             style={{
               width: star.size,
               height: star.size,
               touchAction: "none",
               filter: star.isAwake
-                ? `drop-shadow(0 0 18px ${star.glow})`
-                : `drop-shadow(0 4px 8px rgba(96, 125, 139, 0.12))`,
+                ? `drop-shadow(0 0 22px ${star.glow})`
+                : `drop-shadow(0 0 10px rgba(255, 249, 196, 0.28))`,
             }}
             initial={{
               opacity: 0,

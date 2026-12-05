@@ -28,8 +28,18 @@ const COLORS = [
   "var(--color-zen-cream)"
 ];
 
-const BUBBLE_SPAWN_DELAY = 2200;
-const MAX_BUBBLES_ON_SCREEN = 5;
+function getBubbleProgression(poppedCount: number) {
+  if (poppedCount < 4) {
+    return { maxBubbles: 4, spawnDelay: 1650 };
+  }
+  if (poppedCount < 10) {
+    return { maxBubbles: 6, spawnDelay: 1450 };
+  }
+  if (poppedCount < 18) {
+    return { maxBubbles: 8, spawnDelay: 1250 };
+  }
+  return { maxBubbles: 9, spawnDelay: 1100 };
+}
 
 export default function TocarNasBolhas() {
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
@@ -38,45 +48,110 @@ export default function TocarNasBolhas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(0);
   const nextParticleId = useRef(0);
+  const bubblesRef = useRef<Bubble[]>([]);
+  const poppedCountRef = useRef(0);
+
+  useEffect(() => {
+    bubblesRef.current = bubbles;
+  }, [bubbles]);
+
+  useEffect(() => {
+    poppedCountRef.current = poppedCount;
+  }, [poppedCount]);
 
   const spawnBubble = useCallback(() => {
     if (!containerRef.current) return;
 
     const { width, height } = containerRef.current.getBoundingClientRect();
-    
-    const size = Math.random() * 36 + 74; 
-    
+    if (width <= 0 || height <= 0) return;
+
+    const size = Math.random() * 36 + 74;
+
     // Margem reduzida para espalhar mais as bolhas
     const safePadding = width < 600 ? 15 : 40;
-    
-    const availableWidth = width - size - (safePadding * 2);
-    const availableHeight = height - size - (safePadding * 2);
 
-    const x = Math.random() * (availableWidth > 0 ? availableWidth : 10) + safePadding;
-    const y = Math.random() * (availableHeight > 0 ? availableHeight : 10) + safePadding;
-    
+    const availableWidth = Math.max(10, width - size - safePadding * 2);
+    const availableHeight = Math.max(10, height - size - safePadding * 2);
+
+    // Tenta escolher uma posição espaçada das bolhas já na tela
+    let bestX = Math.random() * availableWidth + safePadding;
+    let bestY = Math.random() * availableHeight + safePadding;
+    let bestMinDist = -1;
+
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const candidateX = Math.random() * availableWidth + safePadding;
+      const candidateY = Math.random() * availableHeight + safePadding;
+      const candidateCenterX = candidateX + size / 2;
+      const candidateCenterY = candidateY + size / 2;
+
+      const minDist = bubblesRef.current.reduce((closest, existing) => {
+        const dist = Math.hypot(
+          candidateCenterX - (existing.x + existing.size / 2),
+          candidateCenterY - (existing.y + existing.size / 2),
+        );
+        return Math.min(closest, dist);
+      }, Infinity);
+
+      if (minDist > bestMinDist) {
+        bestMinDist = minDist;
+        bestX = candidateX;
+        bestY = candidateY;
+      }
+      if (minDist >= size * 1.15) break;
+    }
+
     const newBubble: Bubble = {
       id: nextId.current++,
-      x,
-      y,
+      x: bestX,
+      y: bestY,
       size,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
     };
 
+    const { maxBubbles } = getBubbleProgression(poppedCountRef.current);
+
     setBubbles((prev) => {
-      const updated = [...prev, newBubble];
-      return updated.length > MAX_BUBBLES_ON_SCREEN ? updated.slice(1) : updated;
+      if (prev.length >= maxBubbles) return prev;
+      return [...prev, newBubble];
     });
   }, []);
 
-  // Ritmo constante e previsível para manter a experiência low-stim.
+  // Progressão suave e calma: começa sem demora e aumenta gradualmente
+  // o limite de bolhas e o ritmo conforme a criança brinca.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
+    let cancelled = false;
+    let timer: number | null = null;
+
+    const tick = () => {
+      if (cancelled) return;
+      const { maxBubbles, spawnDelay } = getBubbleProgression(poppedCountRef.current);
+
+      if (bubblesRef.current.length < maxBubbles) {
+        spawnBubble();
+      }
+
+      timer = window.setTimeout(tick, spawnDelay);
+    };
+
+    // Primeira bolha aparece suavemente logo após abrir o jogo
+    timer = window.setTimeout(tick, 650);
+
+    return () => {
+      cancelled = true;
+      if (timer !== null) window.clearTimeout(timer);
+    };
+  }, [spawnBubble]);
+
+  // Se a criança estourar a última bolha da tela, traz outra de forma calma sem deixar vazio longo
+  useEffect(() => {
+    if (bubbles.length !== 0 || poppedCount === 0) return;
+
+    const quickTimer = window.setTimeout(() => {
       spawnBubble();
-    }, BUBBLE_SPAWN_DELAY);
-    
-    return () => window.clearTimeout(timer);
-  }, [bubbles.length, spawnBubble]);
+    }, 750);
+
+    return () => window.clearTimeout(quickTimer);
+  }, [bubbles.length, poppedCount, spawnBubble]);
 
   const popBubble = (bubble: Bubble) => {
     soundManager.playPop();

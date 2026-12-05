@@ -235,7 +235,10 @@ export default function Numeros() {
             key={`num-card-${currentTheme.value}-${animCycle}`}
             type="button"
             aria-label={`Número ${currentTheme.value}, ${currentTheme.word}. Toque para ouvir e animar novamente.`}
-            onClick={() => triggerNumber(currentTheme.value)}
+            onClick={(event) => {
+              // Apenas ativação por teclado (Enter/Espaço); mouse e toque disparam em onPointerDown/onTouchStart
+              if (event.detail === 0) triggerNumber(currentTheme.value);
+            }}
             onPointerDown={(event) => {
               event.preventDefault();
               if (event.pointerType === "touch") return;
@@ -311,7 +314,9 @@ export default function Numeros() {
                       delay: isCounted ? 0 : index * 0.08,
                       ease: "easeOut",
                     }}
-                    onClick={() => handleItemTap(index)}
+                    onClick={(event) => {
+                      if (event.detail === 0) handleItemTap(index);
+                    }}
                     onPointerDown={(event) => {
                       event.preventDefault();
                       if (event.pointerType === "touch") return;
@@ -360,7 +365,9 @@ export default function Numeros() {
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                onClick={() => triggerNumber(item.value)}
+                onClick={(event) => {
+                  if (event.detail === 0) triggerNumber(item.value);
+                }}
                 onPointerDown={(event) => {
                   event.preventDefault();
                   if (event.pointerType === "touch") return;
