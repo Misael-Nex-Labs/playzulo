@@ -11,7 +11,7 @@ export const sunGame: Game = {
   ageRange: "1-3 anos",
   icon: "Sun",
   color: "zen-yellow",
-  image: "/images/sol.png",
+  image: "/images/sol.png?v=2",
   seo: {
     title: "O Sol que Acorda - Jogo Educativo Grátis para Crianças | PlayZulo",
     description:
