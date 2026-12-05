@@ -25,8 +25,11 @@ export default function GameCard({ game, priority = false }: GameCardProps) {
       className="group flex h-full flex-col overflow-hidden rounded-[2.25rem] border-4 border-white shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-zen-green/60"
       style={{ backgroundColor: softBg }}
     >
-      {/* Capa do jogo em 4:3 para valorizar as artes 1:1 */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-white/50">
+      {/* Capa do jogo em 4:3 (paddingBottom garante altura estável em flex-col no Safari e HMR) */}
+      <div
+        className="relative w-full shrink-0 overflow-hidden bg-white/50"
+        style={{ height: 0, paddingBottom: "75%" }}
+      >
         <Image
           src={game.image}
           alt={game.title}
