@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fredoka), system-ui, sans-serif;
-  
+
   /* Custom Zen Palette para o Tailwind */
   --color-zen-blue: var(--zen-blue);
   --color-zen-green: var(--zen-green);
@@ -19,15 +19,15 @@
   /* Variáveis nativas do CSS */
   --zen-blue: #e0f7ff;
   --zen-blue-dark: #7fb3d5;
-  --zen-blue: #e0f7ff;
-  --zen-cream-dark: #b08d58;
   --zen-cream: #fff9c4;
-  --zen-green-dark: #9AA557;
+  --zen-cream-dark: #b08d58;
   --zen-green: #ABBB6C;
-  --zen-pink-dark: #d88fa8;
+  --zen-green-soft: #d4e6a5;
+  --zen-green-dark: #9AA557;
   --zen-pink: #f8bbd0;
-  --zen-yellow-dark: #e0a800;
+  --zen-pink-dark: #d88fa8;
   --zen-yellow: #ffe0b2;
+  --zen-yellow-dark: #d9a056;
   --zen-gray: #607d8b;
   --zen-bg: #fffcf5;
 
@@ -39,4 +39,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: #ffe0b2;
+  color: #4f6875;
 }

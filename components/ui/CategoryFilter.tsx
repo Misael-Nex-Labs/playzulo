@@ -3,9 +3,7 @@
 import { useState } from "react";
 import { Game } from "@/lib/games";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
-import Image from "next/image";
-import { Play } from "lucide-react";
+import GameCard from "@/components/ui/GameCard";
 
 interface CategoryFilterProps {
   games: Game[];
@@ -29,93 +27,66 @@ const CATEGORIES: CategoryOption[] = [
 export default function CategoryFilter({ games }: CategoryFilterProps) {
   const [selected, setSelected] = useState<string>("Todos");
 
-  const selectedCategory = CATEGORIES.find((category) => category.label === selected) ?? CATEGORIES[0];
+  const selectedCategory =
+    CATEGORIES.find((category) => category.label === selected) ?? CATEGORIES[0];
   const filteredGames = games.filter(selectedCategory.matches);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       {/* Botões de Filtro */}
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat.label}
-            type="button"
-            aria-pressed={selected === cat.label}
-            onClick={() => setSelected(cat.label)}
-            className={`px-6 py-3 rounded-full text-sm font-bold transition-all ${
-              selected === cat.label
-                ? "bg-zen-green text-zen-gray shadow-md scale-[1.02]"
-                : "bg-white text-zen-gray/60 hover:bg-zen-cream hover:text-zen-gray shadow-sm border-2 border-transparent hover:border-zen-green/20"
-            }`}
-          >
-            {cat.label}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        {CATEGORIES.map((cat) => {
+          const isSelected = selected === cat.label;
+          return (
+            <button
+              key={cat.label}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => setSelected(cat.label)}
+              className="cursor-pointer rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-zen-green/60 sm:px-6 sm:py-3"
+              style={{
+                backgroundColor: isSelected ? "#d4e6a5" : "#ffffff",
+                color: isSelected ? "#4b6470" : "rgba(96, 125, 139, 0.72)",
+                border: isSelected ? "2px solid #ABBB6C" : "2px solid rgba(255, 255, 255, 0.9)",
+                boxShadow: isSelected
+                  ? "0 6px 16px -8px rgba(154, 165, 87, 0.55)"
+                  : "0 2px 8px rgba(96, 125, 139, 0.06)",
+              }}
+            >
+              {cat.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Grid de Jogos */}
-      <motion.div 
+      <motion.div
         layout
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"
       >
         <AnimatePresence mode="popLayout">
           {filteredGames.map((game, index) => (
             <motion.div
               layout
               key={game.slug}
-              initial={{ opacity: 0, scale: 0.98, y: 8 }}
+              initial={{ opacity: 0, scale: 0.98, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.4 } }}
-              transition={{ 
-                duration: 0.4, 
-                delay: index * 0.1,
-                type: "spring",
-                stiffness: 100,
-                damping: 15
+              transition={{
+                duration: 0.45,
+                delay: Math.min(index * 0.06, 0.3),
+                ease: "easeOut",
               }}
               className="h-full"
             >
-              <Link 
-                href={`/jogos/${game.slug}`}
-                className="flex flex-col h-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-500 group hover:-translate-y-0.5 border-4 border-transparent hover:border-white"
-                style={{ backgroundColor: `var(--${game.color})` }}
-              >
-                {/* Imagem do Card */}
-                <div className="relative aspect-video w-full overflow-hidden bg-white/20">
-                  <Image 
-                    src={game.image} 
-                    alt={game.title} 
-                    fill 
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover group-hover:scale-[1.02] transition-transform duration-500 opacity-90 group-hover:opacity-100"
-                  />
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-zen-gray shadow-sm">
-                    {game.ageRange}
-                  </div>
-                </div>
-
-                {/* Conteúdo do Card */}
-                <div className="p-8 flex flex-col flex-grow bg-white/40 backdrop-blur-sm">
-                  <h3 className="text-2xl font-black font-display text-zen-gray mb-3 leading-tight group-hover:text-zen-green-dark transition-colors">
-                    {game.title}
-                  </h3>
-                  <p className="text-sm font-medium text-zen-gray/80 mb-6 flex-grow leading-relaxed">
-                    {game.shortDescription}
-                  </p>
-                  
-                  {/* Botão de Ação Suave */}
-                  <div className="flex items-center gap-3 text-sm font-black uppercase tracking-wider text-zen-gray bg-white/50 px-6 py-4 rounded-full group-hover:bg-white transition-colors self-start shadow-sm group-hover:shadow-md">
-                    <Play size={16} fill="currentColor" /> Jogar
-                  </div>
-                </div>
-              </Link>
+              <GameCard game={game} priority={index < 3} />
             </motion.div>
           ))}
         </AnimatePresence>
       </motion.div>
 
       {filteredGames.length === 0 && (
-        <div className="text-center py-20 opacity-50">
+        <div className="py-16 text-center opacity-60">
           <p className="text-xl font-bold">Nenhum jogo encontrado nesta categoria.</p>
         </div>
       )}

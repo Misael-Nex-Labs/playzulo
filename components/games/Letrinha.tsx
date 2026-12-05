@@ -228,7 +228,7 @@ export default function Letrinha() {
         </div>
 
         <nav
-          aria-label="Escolha uma vogal: A, E, I, O ou U"
+          aria-label="Escolha uma vogal entre A, E, I, O e U"
           className="w-full rounded-[1.75rem] border-2 border-white bg-white/80 p-2 shadow-sm sm:p-2.5"
         >
           <div className="grid grid-cols-5 gap-2 sm:gap-3">
@@ -300,7 +300,7 @@ export default function Letrinha() {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        Rodada {roundIndex + 1} de {TOTAL_ROUNDS}. Vogal {currentVowel.letter} — {currentEntry.word}.
+        Rodada {roundIndex + 1} de {TOTAL_ROUNDS}. Vogal {currentVowel.letter}, {currentEntry.word}.
       </p>
     </div>
   );

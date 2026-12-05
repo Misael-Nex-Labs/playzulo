@@ -3,7 +3,7 @@
 **PlayZulo** — projetos de jogos educativos gratuitos de baixa estimulação (low-stim) para crianças de 1 a 5 anos.
 
 - **Objetivo:** tráfego orgânico (SEO) e simplicidade técnica extrema.
-- **Modelo:** site estático/PWA gratuito (sem backend, sem login, sem assinaturas).
+- **Modelo:** site estático/PWA gratuito (sem backend, sem login, sem assinaturas). Atualmente sem anúncios; futuramente pode exibir apenas anúncios não intrusivos caso tenha bom volume de visitas, por isso os textos públicos não prometem "sem anúncios" de forma definitiva.
 
 ## Stack
 

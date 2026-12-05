@@ -3,6 +3,18 @@ import { Howl, Howler } from "howler";
 class SoundManager {
   private popSound: Howl | null = null;
   private successSound: Howl | null = null;
+  private muted = false;
+
+  public isMuted(): boolean {
+    return this.muted;
+  }
+
+  public setMuted(nextMuted: boolean) {
+    this.muted = nextMuted;
+    if (typeof window !== "undefined") {
+      Howler.mute(nextMuted);
+    }
+  }
 
   private init() {
     if (typeof window === "undefined") return;
@@ -56,6 +68,7 @@ class SoundManager {
   }
 
   public playPop() {
+    if (this.muted) return;
     this.init();
     
     // Disparamos o play sem await para latência zero
@@ -75,6 +88,7 @@ class SoundManager {
   }
 
   public async playSuccess() {
+    if (this.muted) return;
     this.init();
     if (this.successSound && this.successSound.state() === "loaded") {
       this.successSound.play();
@@ -106,6 +120,7 @@ class SoundManager {
    * Toca uma nota suave de marimba/kalimba em baixa/média frequência (escala pentatônica zen)
    */
   public playStarChime(starIndex = 0) {
+    if (this.muted) return;
     this.init();
     const rates = [0.85, 0.92, 1.0, 1.08, 1.15, 1.22, 0.96, 1.12];
     const rate = rates[starIndex % rates.length];
@@ -153,6 +168,7 @@ class SoundManager {
    * de marimba, xilofone de madeira e hang drum.
    */
   public playNumberSound(num: number) {
+    if (this.muted) return;
     this.init();
 
     // Varia levemente o tom do som de madeira base
@@ -213,6 +229,7 @@ class SoundManager {
    * encaixe incorreto sem bipes agudos ou sobrecarga sensorial (Manifesto Zen).
    */
   public playGentleMismatch() {
+    if (this.muted) return;
     this.init();
     const ctx = this.getAudioContext();
     if (!ctx) return;

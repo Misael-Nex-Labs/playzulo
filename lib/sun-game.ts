@@ -15,7 +15,7 @@ export const sunGame: Game = {
   seo: {
     title: "O Sol que Acorda - Jogo Educativo Grátis para Crianças | PlayZulo",
     description:
-      "Jogo educativo de causa e efeito para crianças de 1 a 3 anos. Toque no sol para ver raios suaves e ouvir uma nota de madeira, sem anúncios e sem pressa.",
+      "Jogo educativo de causa e efeito para crianças de 1 a 3 anos. Toque no sol para ver raios suaves e ouvir uma nota de madeira, sem pressa e sem interrupções.",
     keywords: ["jogo do sol", "jogo de tocar", "jogo para bebês", "causa e efeito", "low-stim", "educativo grátis"],
   },
   faq: [

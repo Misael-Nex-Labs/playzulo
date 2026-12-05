@@ -36,7 +36,7 @@ export const games: Game[] = [
     image: '/images/tocar-nas-bolhas.png',
     seo: {
       title: 'Jogo de Tocar nas Bolhas Grátis para Bebês | PlayZulo',
-      description: 'Jogo educativo de estourar bolhas para crianças de 1 a 3 anos. Sem anúncios, baixa estimulação e sons suaves.',
+      description: 'Jogo educativo de estourar bolhas para crianças de 1 a 3 anos. Baixa estimulação, sons suaves e sem pressa.',
       keywords: ['jogo de bolhas', 'jogo para bebês', 'educativo grátis', 'low-stim']
     },
     faq: [
@@ -134,10 +134,10 @@ export const games: Game[] = [
     ageRange: '1-3 anos',
     icon: 'Star',
     color: 'zen-blue',
-    image: '/images/toque-nas-estrelas.png?v=2',
+    image: '/images/toque-nas-estrelas.png?v=3',
     seo: {
       title: 'Jogo de Toque nas Estrelas Grátis para Crianças | PlayZulo',
-      description: 'Jogo educativo de causa e efeito para bebês. Toque nas estrelas e veja elas brilharem com notas suaves de madeira, sem anúncios e sem pressa.',
+      description: 'Jogo educativo de causa e efeito para bebês. Toque nas estrelas e veja elas brilharem com notas suaves de madeira, sem pressa e sem interrupções.',
       keywords: ['jogo de estrelas', 'jogo de tocar', 'jogo para bebês', 'low-stim', 'educativo grátis']
     },
     faq: [
@@ -150,7 +150,7 @@ export const games: Game[] = [
     slug: 'numeros',
     title: 'Números',
     shortDescription: 'Explore os números de 1 a 10 com animações e sons exclusivos para cada quantidade.',
-    fullDescription: 'Um jogo de contagem calmo e seguro para crianças de 3 a 5 anos. Escolha qualquer número de 1 a 10 para descobrir sua quantidade com elementos da natureza — sóis, nuvens, flores, folhas, estrelas e mais — cada um com sua própria animação suave e melodia de madeira.\n\nSem pressa, sem pontuação e sem tempo. A criança também pode tocar em cada objeto individualmente para contar no próprio ritmo.',
+    fullDescription: 'Um jogo de contagem calmo e seguro para crianças de 3 a 5 anos. Escolha qualquer número de 1 a 10 para descobrir sua quantidade com elementos da natureza, como sóis, nuvens, flores, folhas e estrelas, cada um com sua própria animação suave e melodia de madeira.\n\nSem pressa, sem pontuação e sem tempo. A criança também pode tocar em cada objeto individualmente para contar no próprio ritmo.',
     category: 'numeros',
     ageRange: '3-5 anos',
     icon: '123',
@@ -158,7 +158,7 @@ export const games: Game[] = [
     image: '/images/numeros.png?v=2',
     seo: {
       title: 'Jogo de Números Grátis para Crianças | PlayZulo',
-      description: 'Jogo educativo de contagem de 1 a 10 para crianças de 3 a 5 anos. Toque em um número e veja sua animação e som suaves de madeira, sem anúncios.',
+      description: 'Jogo educativo de contagem de 1 a 10 para crianças de 3 a 5 anos. Toque em um número e veja sua animação e som suaves de madeira, sem pressa.',
       keywords: ['jogo de números', 'contagem para crianças', 'números 1 a 10', 'jogo educativo', 'low-stim']
     },
     faq: [
@@ -179,7 +179,7 @@ export const games: Game[] = [
     image: '/images/letrinha.png',
     seo: {
       title: 'Jogo de Vogais Grátis para Crianças | PlayZulo',
-      description: 'Jogo educativo de vogais maiúsculas para crianças de 3 a 5 anos. Toque em cada vogal e descubra uma palavra, sem anúncios e sem pressa.',
+      description: 'Jogo educativo de vogais maiúsculas para crianças de 3 a 5 anos. Toque em cada vogal e descubra uma palavra, sem pressa e sem interrupções.',
       keywords: ['letra para crianças', 'jogo de letras', 'alfabetização', 'educativo grátis', 'low-stim', 'jogo de letras maiúsculas']
     },
     faq: [
